@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Filter Room - Business Strategy</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface2: #252525;
+            --gold: #c9a227;
+            --gold-light: #e8c547;
+            --text: #e5e5e5;
+            --text-muted: #888;
+            --border: #333
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh
+        }
+
+        nav {
+            background: var(--surface);
+            padding: 24px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid var(--border)
+        }
+
+        nav h2 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        nav a {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: .9rem;
+            border-radius: 6px;
+            margin: 2px 0;
+            transition: .2s
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--surface2);
+            color: var(--gold)
+        }
+
+        main {
+            padding: 40px 60px;
+            max-width: 900px
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 8px
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px
+        }
+
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 20px
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        h3 {
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            margin: 24px 0 12px
+        }
+
+        h4 {
+            color: var(--text);
+            font-size: 1rem;
+            margin: 16px 0 8px
+        }
+
+        p {
+            margin-bottom: 16px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: .9rem
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border)
+        }
+
+        th {
+            background: var(--surface2);
+            color: var(--gold);
+            font-weight: 600
+        }
+
+        tr:hover {
+            background: var(--surface)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 24px 0
+        }
+
+        .stat {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid var(--gold)
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: .85rem
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0
+        }
+
+        ul,
+        ol {
+            margin: 12px 0 16px 24px
+        }
+
+        li {
+            margin: 6px 0
+        }
+
+        .collapsible {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 12px 0
+        }
+
+        .collapsible summary {
+            padding: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gold-light)
+        }
+
+        .collapsible summary:hover {
+            background: var(--surface2)
+        }
+
+        .collapsible-content {
+            padding: 0 16px 16px
+        }
+
+        blockquote {
+            border-left: 3px solid var(--gold);
+            padding-left: 16px;
+            margin: 16px 0;
+            font-style: italic;
+            color: var(--text-muted)
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border)
+        }
+
+        .timeline-item {
+            margin: 20px 0;
+            position: relative
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--surface2);
+            border-radius: 4px;
+            font-size: .8rem;
+            margin: 2px
+        }
+
+        @media(max-width:900px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+
+            nav {
+                display: none
+            }
+
+            main {
+                padding: 24px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <h2>📖 Navigation</h2>
+            <a href="#executive">Executive Summary</a>
+            <a href="#vision">Vision & Ambition</a>
+            <a href="#market">Market Opportunity</a>
+            <a href="#brand">Brand & Nostalgia</a>
+            <a href="#menu">Menu & Throughput</a>
+            <a href="#spatial">Spatial Design</a>
+            <a href="#operations">Operations Model</a>
+            <a href="#economics">Unit Economics</a>
+            <a href="#pricing">Pricing Strategy</a>
+            <a href="#growth">Growth Strategy</a>
+            <a href="#risks">Risks & Mitigation</a>
+            <a href="#execution">90-Day Execution</a>
+        </nav>
+        <main>
+            <h1>The Filter Room</h1>
+            <p class="tagline">A Premium South Indian Everyday Breakfast Café Chain</p>
+
+            <section id="executive">
+                <h2>Executive Summary</h2>
+                <p><strong>The Filter Room</strong> captures the underserved market of habitual breakfast consumers.
+                    Positioned between the declining neighbourhood darshini and overpriced modern cafés, it offers a
+                    disciplined, nostalgia-driven, high-throughput breakfast experience.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-val">₹32-38L</div>
+                        <div class="stat-label">Setup Cost</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">₹120-140</div>
+                        <div class="stat-label">Avg Order Value</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">200-250</div>
+                        <div class="stat-label">Daily Covers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">62-68%</div>
+                        <div class="stat-label">Gross Margin</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">Month 6-8</div>
+                        <div class="stat-label">Break-even</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4>Core Values</h4>
+                    <p><span class="tag">Consistency</span><span class="tag">Speed</span><span
+                            class="tag">Familiarity</span><span class="tag">Tradition</span><span
+                            class="tag">Vegetarian-Only</span></p>
+                </div>
+            </section>
+
+            <section id="vision">
+                <h2>Vision & Long-Term Ambition</h2>
+                <h3>Why Everyday Breakfast Scales</h3>
+                <ul>
+                    <li><strong>Breakfast is habit, not occasion</strong> — 15-25x monthly frequency</li>
+                    <li><strong>South Indian has pan-India acceptance</strong> — idli, dosa, coffee are national</li>
+                    <li><strong>Supply gap is real</strong> — no brand offers reliable quality + affordability at scale
+                    </li>
+                    <li><strong>Operationally scalable</strong> — fermentation-based, centralizable, quick cooking</li>
+                </ul>
+                <div class="card">
+                    <h4>Vision Timeline</h4>
+                    <p><strong>Year 1:</strong> Pilot in Surat Citylight—validate unit economics<br>
+                        <strong>Year 2:</strong> 8-10 outlets: Surat, Ahmedabad, Chandigarh, Indore<br>
+                        <strong>Year 3:</strong> 25+ outlets across Gujarat + Tier-2 cities
+                    </p>
+                </div>
+            </section>
+
+            <section id="market">
+                <h2>Market Opportunity</h2>
+                <h3>Breakfast Market in India</h3>
+                <table>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td>Annual breakfast market</td>
+                        <td>₹50,000+ crore</td>
+                    </tr>
+                    <tr>
+                        <td>Organised chains</td>
+                        <td>&lt;₹1,500 crore</td>
+                    </tr>
+                    <tr>
+                        <td>Penetration</td>
+                        <td>Under 3%</td>
+                    </tr>
+                </table>
+                <h3>Why Surat & Citylight</h3>
+                <ul>
+                    <li>Highest GDP per capita outside metros</li>
+                    <li>Strong morning chai-nashta culture</li>
+                    <li>No dominant breakfast chain</li>
+                    <li>Citylight: dense commercial-residential corridor with predictable morning traffic</li>
+                </ul>
+            </section>
+
+            <section id="brand">
+                <h2>Brand & Nostalgia Strategy</h2>
+                <blockquote>"Nostalgia is not décor. It is a feeling triggered by sensory cues that connect to memory."
+                </blockquote>
+                <h3>Three Layers of Nostalgia</h3>
+                <details class="collapsible">
+                    <summary>Layer 1: Food as Memory</summary>
+                    <div class="collapsible-content">
+                        <p>Menu is inherited, not invented. Taste matches the template in customer's memory.</p>
+                        <ul>
+                            <li>Source recipes from traditional cooks</li>
+                            <li>Use authentic ingredients</li>
+                            <li>Maintain exact consistency</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="collapsible">
+                    <summary>Layer 2: Service as Ritual</summary>
+                    <div class="collapsible-content">
+                        <p>Inspired by temple prasadam distribution: discipline, speed, equality, minimal transaction.
+                        </p>
+                        <ul>
+                            <li>Staff speak only when necessary</li>
+                            <li>Orders called by token number</li>
+                            <li>No performance, just food</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="collapsible">
+                    <summary>Layer 3: Space as Temple</summary>
+                    <div class="collapsible-content">
+                        <table>
+                            <tr>
+                                <th>Temple Element</th>
+                                <th>Café Interpretation</th>
+                            </tr>
+                            <tr>
+                                <td>Symmetry</td>
+                                <td>Balanced layout</td>
+                            </tr>
+                            <tr>
+                                <td>Stone/granite</td>
+                                <td>Flooring, counters</td>
+                            </tr>
+                            <tr>
+                                <td>Brass</td>
+                                <td>Utensils, handles</td>
+                            </tr>
+                            <tr>
+                                <td>Cleanliness</td>
+                                <td>Visible, obsessive</td>
+                            </tr>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            <section id="menu">
+                <h2>Menu & Throughput Strategy</h2>
+                <h3>Complete Menu</h3>
+                <details class="collapsible">
+                    <summary>🥞 Dosas (8 items)</summary>
+                    <div class="collapsible-content">
+                        <table>
+                            <tr>
+                                <th>Item</th>
+                                <th>Description</th>
+                            </tr>
+                            <tr>
+                                <td>Ghee Podi Masala Dosa</td>
+                                <td>Crisp dosa with ghee, podi, potato masala</td>
+                            </tr>
+                            <tr>
+                                <td>Masala Dosa</td>
+                                <td>Classic dosa with potato filling</td>
+                            </tr>
+                            <tr>
+                                <td>Mysore Masala Dosa</td>
+                                <td>Dosa with Mysore chutney and masala</td>
+                            </tr>
+                            <tr>
+                                <td>Ghee Podi Mysore Masala Dosa</td>
+                                <td>Premium combination</td>
+                            </tr>
+                            <tr>
+                                <td>Butter Special Onion Dosa</td>
+                                <td>Butter-roasted with caramelised onions</td>
+                            </tr>
+                            <tr>
+                                <td>Onion Dosa</td>
+                                <td>Plain dosa with onion topping</td>
+                            </tr>
+                            <tr>
+                                <td>Ghee Plain Dosa</td>
+                                <td>Ghee-roasted plain dosa</td>
+                            </tr>
+                            <tr>
+                                <td>Oil Plain Dosa</td>
+                                <td>Traditional oil-roasted</td>
+                            </tr>
+                        </table>
+                    </div>
+                </details>
+                <details class="collapsible">
+                    <summary>🍚 Idli, Vada, Bhath (7 items)</summary>
+                    <div class="collapsible-content">
+                        <table>
+                            <tr>
+                                <th>Category</th>
+                                <th>Items</th>
+                            </tr>
+                            <tr>
+                                <td>Idli</td>
+                                <td>Akki Idli, Thatte Idli, Ghee Podi Thatte Idli</td>
+                            </tr>
+                            <tr>
+                                <td>Vada</td>
+                                <td>Medu Vada, Chana Vada</td>
+                            </tr>
+                            <tr>
+                                <td>Bhath</td>
+                                <td>Savige Bhath, Rice Bhath</td>
+                            </tr>
+                        </table>
+                    </div>
+                </details>
+                <details class="collapsible">
+                    <summary>☕ Beverages & Desserts (5 items)</summary>
+                    <div class="collapsible-content">
+                        <table>
+                            <tr>
+                                <th>Category</th>
+                                <th>Items</th>
+                            </tr>
+                            <tr>
+                                <td>Hot</td>
+                                <td>Premium Filter Coffee, Tea, Badam Milk</td>
+                            </tr>
+                            <tr>
+                                <td>Cold</td>
+                                <td>Pulpy Grape Juice</td>
+                            </tr>
+                            <tr>
+                                <td>Desserts</td>
+                                <td>Kesari Bhath, Mysore Pak</td>
+                            </tr>
+                        </table>
+                    </div>
+                </details>
+                <p><em>All items served with coconut chutney, seasonal chutney, and sambar.</em></p>
+                <h3>Throughput Targets</h3>
+                <table>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Target</th>
+                    </tr>
+                    <tr>
+                        <td>Order-to-food time</td>
+                        <td>&lt;5 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Average dine-in duration</td>
+                        <td>12-15 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>Peak hour capacity</td>
+                        <td>80-100 covers/hour</td>
+                    </tr>
+                </table>
+                <div class="card">
+                    <h4>Coffee as the Anchor</h4>
+                    <p>Filter coffee has <strong>70%+ gross margin</strong>, ritual value, and memory value. Served in
+                        davara-tumbler. Priced at ₹60.</p>
+                </div>
+            </section>
+
+            <section id="spatial">
+                <h2>Spatial Design & Customer Flow</h2>
+                <h3>Space Allocation (1000 sq ft)</h3>
+                <table>
+                    <tr>
+                        <th>Zone</th>
+                        <th>Area</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>Entry + Queue</td>
+                        <td>100 sq ft</td>
+                        <td>Customer entry, menu viewing</td>
+                    </tr>
+                    <tr>
+                        <td>Order + Coffee Counter</td>
+                        <td>120 sq ft</td>
+                        <td>Ordering, billing, coffee</td>
+                    </tr>
+                    <tr>
+                        <td>Kitchen (Glass-Sealed)</td>
+                        <td>250 sq ft</td>
+                        <td>All food prep</td>
+                    </tr>
+                    <tr>
+                        <td>Food Pickup</td>
+                        <td>80 sq ft</td>
+                        <td>Collection, condiments</td>
+                    </tr>
+                    <tr>
+                        <td>Standing Dining</td>
+                        <td>200 sq ft</td>
+                        <td>18-20 positions</td>
+                    </tr>
+                    <tr>
+                        <td>Seating Dining</td>
+                        <td>200 sq ft</td>
+                        <td>20-24 seats</td>
+                    </tr>
+                    <tr>
+                        <td>Extended Depth</td>
+                        <td>140 sq ft</td>
+                        <td>Queue overflow</td>
+                    </tr>
+                </table>
+                <div class="card">
+                    <h4>Customer Flow</h4>
+                    <p>Street → Queue → Order Counter → Get Coffee → Wait for Token → Food Pickup → Standing/Seating →
+                        Exit</p>
+                </div>
+            </section>
+
+            <section id="operations">
+                <h2>Operations Model</h2>
+                <h3>Daily Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><strong>5:30 AM</strong> — Kitchen team arrives, equipment on</div>
+                    <div class="timeline-item"><strong>6:30 AM</strong> — First dosa tava heated, coffee started</div>
+                    <div class="timeline-item"><strong>7:00 AM</strong> — Outlet opens</div>
+                    <div class="timeline-item"><strong>7:00-10:30 AM</strong> — Peak service</div>
+                    <div class="timeline-item"><strong>2:00-4:00 PM</strong> — Closed for deep cleaning</div>
+                    <div class="timeline-item"><strong>7:00 PM</strong> — Closing</div>
+                </div>
+                <h3>Staffing (8 Total)</h3>
+                <table>
+                    <tr>
+                        <th>Role</th>
+                        <th>Count</th>
+                        <th>Monthly Salary</th>
+                    </tr>
+                    <tr>
+                        <td>Head Cook</td>
+                        <td>1</td>
+                        <td>₹22-25K</td>
+                    </tr>
+                    <tr>
+                        <td>Dosa Cook</td>
+                        <td>2</td>
+                        <td>₹18-20K each</td>
+                    </tr>
+                    <tr>
+                        <td>Kitchen Support</td>
+                        <td>1</td>
+                        <td>₹14-16K</td>
+                    </tr>
+                    <tr>
+                        <td>Counter Staff</td>
+                        <td>2</td>
+                        <td>₹14-16K each</td>
+                    </tr>
+                    <tr>
+                        <td>Floor Staff</td>
+                        <td>2</td>
+                        <td>₹12-14K each</td>
+                    </tr>
+                </table>
+                <p><strong>Total monthly payroll:</strong> ₹1.3-1.5 lakhs</p>
+            </section>
+
+            <section id="economics">
+                <h2>Unit Economics (Pilot Store)</h2>
+                <h3>Setup Costs</h3>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                    <tr>
+                        <td>Lease deposit</td>
+                        <td>₹4.2L</td>
+                    </tr>
+                    <tr>
+                        <td>Interior build-out</td>
+                        <td>₹12.0L</td>
+                    </tr>
+                    <tr>
+                        <td>Kitchen equipment</td>
+                        <td>₹6.5L</td>
+                    </tr>
+                    <tr>
+                        <td>Furniture</td>
+                        <td>₹3.0L</td>
+                    </tr>
+                    <tr>
+                        <td>Signage & branding</td>
+                        <td>₹1.5L</td>
+                    </tr>
+                    <tr>
+                        <td>Other + contingency</td>
+                        <td>₹6.3L</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td><strong>₹33.5L</strong></td>
+                    </tr>
+                </table>
+                <h3>Monthly Operating Costs</h3>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                    <tr>
+                        <td>Rent</td>
+                        <td>₹70K</td>
+                    </tr>
+                    <tr>
+                        <td>Salaries</td>
+                        <td>₹1.4L</td>
+                    </tr>
+                    <tr>
+                        <td>Utilities</td>
+                        <td>₹43K</td>
+                    </tr>
+                    <tr>
+                        <td>Food cost (35%)</td>
+                        <td>₹2.1L</td>
+                    </tr>
+                    <tr>
+                        <td>Other variable</td>
+                        <td>₹48K</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td><strong>₹5.2-5.5L</strong></td>
+                    </tr>
+                </table>
+                <h3>Break-even Analysis</h3>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-val">~100</div>
+                        <div class="stat-label">Daily covers to break-even</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">₹3.92L</div>
+                        <div class="stat-label">Monthly break-even revenue</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">18-24</div>
+                        <div class="stat-label">Months to capital payback</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pricing">
+                <h2>Pricing Strategy</h2>
+                <blockquote>"Price for frequency, not for margin maximisation."</blockquote>
+                <table>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                    </tr>
+                    <tr>
+                        <td>Oil Plain Dosa</td>
+                        <td>₹70</td>
+                    </tr>
+                    <tr>
+                        <td>Masala Dosa</td>
+                        <td>₹80</td>
+                    </tr>
+                    <tr>
+                        <td>Ghee Podi Masala</td>
+                        <td>₹120</td>
+                    </tr>
+                    <tr>
+                        <td>Thatte Idli (1)</td>
+                        <td>₹60</td>
+                    </tr>
+                    <tr>
+                        <td>Akki Idli (2)</td>
+                        <td>₹60</td>
+                    </tr>
+                    <tr>
+                        <td>Ghee Podi Thatte Idli (1)</td>
+                        <td>₹85</td>
+                    </tr>
+                    <tr>
+                        <td>Medu Vada (1)</td>
+                        <td>₹40</td>
+                    </tr>
+                    <tr>
+                        <td>Premium Filter Coffee</td>
+                        <td>₹60</td>
+                    </tr>
+                    <tr>
+                        <td>Kesari Bhath</td>
+                        <td>₹60</td>
+                    </tr>
+                </table>
+                <p><strong>Positioning:</strong> 20-30% above darshini, 40-50% below branded cafés.</p>
+            </section>
+
+            <section id="growth">
+                <h2>Growth & Expansion Strategy</h2>
+                <h3>Surat Expansion</h3>
+                <table>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Outlets</th>
+                        <th>Timeline</th>
+                    </tr>
+                    <tr>
+                        <td>Pilot</td>
+                        <td>1 (Citylight)</td>
+                        <td>Month 1-12</td>
+                    </tr>
+                    <tr>
+                        <td>Phase 1</td>
+                        <td>3 more</td>
+                        <td>Month 12-24</td>
+                    </tr>
+                    <tr>
+                        <td>Phase 2</td>
+                        <td>5 more</td>
+                        <td>Month 24-36</td>
+                    </tr>
+                </table>
+                <h3>City Expansion</h3>
+                <table>
+                    <tr>
+                        <th>City</th>
+                        <th>Year</th>
+                        <th>Rationale</th>
+                    </tr>
+                    <tr>
+                        <td>Ahmedabad</td>
+                        <td>Year 2</td>
+                        <td>Natural extension, similar demographics</td>
+                    </tr>
+                    <tr>
+                        <td>Chandigarh</td>
+                        <td>Year 2</td>
+                        <td>Strong breakfast culture, underserved premium</td>
+                    </tr>
+                    <tr>
+                        <td>Indore</td>
+                        <td>Year 2</td>
+                        <td>Growing consumption, ideal Tier-2 test</td>
+                    </tr>
+                    <tr>
+                        <td>Other Tier-2</td>
+                        <td>Year 3</td>
+                        <td>Jaipur, Lucknow, Pune</td>
+                    </tr>
+                </table>
+                <div class="card">
+                    <h4>Ownership Model</h4>
+                    <p><strong>Year 1-3:</strong> Company-owned only<br>
+                        <strong>Year 3-5:</strong> Selective managed franchising (₹5L fee, 5% royalty)<br>
+                        <strong>Year 5+:</strong> 40% company-owned, 60% franchise
+                    </p>
+                </div>
+            </section>
+
+            <section id="risks">
+                <h2>Risks & Mitigation</h2>
+                <table>
+                    <tr>
+                        <th>Risk</th>
+                        <th>Impact</th>
+                        <th>Mitigation</th>
+                    </tr>
+                    <tr>
+                        <td>Inconsistent food quality</td>
+                        <td>High</td>
+                        <td>SOPs, regular audits, central supply</td>
+                    </tr>
+                    <tr>
+                        <td>Staff attrition</td>
+                        <td>Medium</td>
+                        <td>Competitive pay, career path</td>
+                    </tr>
+                    <tr>
+                        <td>Standing format resistance</td>
+                        <td>Medium</td>
+                        <td>Maintain 50% seating, adjust ratio</td>
+                    </tr>
+                    <tr>
+                        <td>Rent escalation</td>
+                        <td>Medium</td>
+                        <td>3+ year lease, capped at 5-7% p.a.</td>
+                    </tr>
+                    <tr>
+                        <td>Lower than expected footfall</td>
+                        <td>High</td>
+                        <td>90-day marketing, local partnerships</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="execution">
+                <h2>90-Day Execution Plan</h2>
+                <h3>Phase 1: Pre-Construction (Days 1-30)</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><strong>Week 1</strong> — Legal: Lease, FSSAI, trade license, GST</div>
+                    <div class="timeline-item"><strong>Week 2</strong> — Design: Site survey, layout finalization</div>
+                    <div class="timeline-item"><strong>Week 3</strong> — Vendors: Contractor & equipment RFQs</div>
+                    <div class="timeline-item"><strong>Week 4</strong> — Recruitment: Head cook hiring</div>
+                </div>
+                <h3>Phase 2: Construction (Days 31-60)</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><strong>Week 5-6</strong> — Civil: Flooring, walls, glass partition</div>
+                    <div class="timeline-item"><strong>Week 7-8</strong> — MEP: Plumbing, gas, electrical, furniture
+                    </div>
+                </div>
+                <h3>Phase 3: Pre-Opening (Days 61-80)</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><strong>Days 61-70</strong> — Equipment install, staff training</div>
+                    <div class="timeline-item"><strong>Days 71-80</strong> — Trial runs, soft opening</div>
+                </div>
+                <h3>Phase 4: Launch (Days 81-90)</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><strong>Day 81</strong> — Grand opening</div>
+                    <div class="timeline-item"><strong>Days 82-90</strong> — Stabilise operations</div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-val">100+</div>
+                        <div class="stat-label">Day 90 target covers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">&lt;10 min</div>
+                        <div class="stat-label">Target wait time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">4.2+</div>
+                        <div class="stat-label">Target Google rating</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="card" style="text-align:center;margin-top:60px;">
+                <h3 style="color:var(--gold);margin-bottom:8px;">The Filter Room</h3>
+                <p style="color:var(--text-muted);margin:0;"><em>Everyday. Familiar. Timeless.</em></p>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.querySelectorAll('nav a').forEach(a => { a.addEventListener('click', e => { document.querySelectorAll('nav a').forEach(x => x.classList.remove('active')); a.classList.add('active') }) });
+        window.addEventListener('scroll', () => { let s = document.querySelectorAll('section'), n = document.querySelectorAll('nav a'); s.forEach((sec, i) => { let t = sec.getBoundingClientRect().top; if (t < 150 && t > -sec.offsetHeight) { n.forEach(a => a.classList.remove('active')); n[i]?.classList.add('active') } }) });
+    </script>
+</body>
+
+</html>
